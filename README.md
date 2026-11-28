@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# studio-meltlight-v2
+
+MeltLight portfolio v2 — text-main redesign of https://studio.meltlight.art
+
+- Copy is unchanged from the current site. No temple / exploration motif.
+- Design: typography and motion carry the page (Archivo Variable + Cormorant Garamond, both free / OFL).
+- Motion spec: see the design notes in the MeltLight portfolio renewal goal (motion spec v2).
+  - Hero: the lines begin compressed and the leading opens — the "distance" the copy
+    names literally appears; `between` arrives last, naming the opened gap.
+    Scrolling widens the line spacing further, so the reader travels the distance.
+  - Atmos: a full-screen section whose background IS the weather — the live
+    Kushiro temperature (JMA AMeDAS, station 19432, no key) drives the color
+    field (violet -> indigo -> amber, after the real Atmos TEMP_STOPS) and
+    appears as giant background typography; humidity and wind cycle beside it.
+    Refreshes every 10 min while visible; falls back to the
+    "—° / Receiving observation" state on any failure.
+  - Flowgen: editor + terminal stage that auto-types code and slash commands
+    (`/design` → code → `/security` → `/test` → `/debug`) in a ~7s scripted loop.
+- Stack: Astro + React islands (`client:visible` only for the two work stages). No WebGL.
+
+## Develop
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Build
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build   # outputs dist/
+npm run preview
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

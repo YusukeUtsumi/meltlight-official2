@@ -1,72 +1,191 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import FlowgenWorld from "../components/FlowgenWorld.astro";
-import WebExperienceWorld from "../components/WebExperienceWorld.astro";
-import AboutWorld from "../components/AboutWorld.astro";
-import ContactWorld from "../components/ContactWorld.astro";
-import AtmosWorld from "../components/AtmosWorld.astro";
-const works = [
-  { id: "atmos", name: "Atmos", kind: "Data → sensation", sentence: "The air becomes a place.", body: "Temperature, humidity, wind, cloud and light are translated into color and moving form. Not a forecast to consult. A condition to enter.", href: "https://atmos.meltlight.art/", mode: 1, note: "A number can become weather.", category: "", link: "Enter Atmos" },
-  { id: "flowgen", name: "Flowgen", kind: "Idea → evidence", sentence: "A thought takes shape. Then it is tested.", body: "One sentence becomes architecture, code, attack, test and repair. The work moves forward only when the evidence does.", href: "https://flowgen.meltlight.art/", mode: 2, note: "A sentence can become a system.", category: "", link: "Enter Flowgen" },
-];
+import '../styles/global.css';
+import FlowgenStage from '../components/FlowgenStage.jsx';
+import AtmosStage from '../components/AtmosStage.jsx';
 ---
-<Layout title="MeltLight">
-  <section id="threshold" class="threshold" data-atmos-world data-weather="loading" aria-labelledby="hero-question">
-    <span data-journey-anchor="works" class="journey-anchor journey-anchor-works" aria-hidden="true"></span>
-    <span data-journey-anchor="atmos" class="journey-anchor journey-anchor-atmos" aria-hidden="true"></span>
-    <span data-journey-anchor="flowgen" class="journey-anchor journey-anchor-flowgen" aria-hidden="true"></span>
-    <span data-journey-anchor="fragments" class="journey-anchor journey-anchor-fragments" aria-hidden="true"></span>
-    <span data-journey-anchor="commissions" class="journey-anchor journey-anchor-commissions" aria-hidden="true"></span>
-    <span data-journey-anchor="about" class="journey-anchor journey-anchor-about" aria-hidden="true"></span>
-    <span data-journey-anchor="contact" class="journey-anchor journey-anchor-contact" aria-hidden="true"></span>
-    <div class="threshold-stage">
-      <div class="courtyard-scene" aria-hidden="true">
-        <picture>
-          <source media="(max-aspect-ratio: 9/10)" srcset="/images/walk/entrance-portrait.webp" />
-          <img class="courtyard-fallback fallback-first" src="/images/walk/entrance-landscape.webp" width="1600" height="900" alt="" fetchpriority="high" />
-        </picture>
-        <picture><source media="(max-width: 600px)" srcset="/images/walk/gate-small.webp" /><img class="courtyard-fallback fallback-gate" src="/images/walk/gate.webp" width="1672" height="941" alt="" /></picture>
-        <picture><source media="(max-width: 600px)" srcset="/images/walk/layers-small.webp" /><img class="courtyard-fallback fallback-layers" src="/images/walk/layers.webp" width="1672" height="941" alt="" /></picture>
-        <canvas class="courtyard-canvas"></canvas>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>MeltLight</title>
+    <meta name="description" content="Works, products and open specifications at the boundary of expression and systems. Experiential web design and development by Yusuke Utsumi." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="site-head">
+      <a class="sh-logo" href="#top">MeltLight</a>
+      <nav class="sh-nav">
+        <a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <header class="hero" id="top">
+      <h1 aria-label="What happens between what exists and what we perceive?">
+        <span class="row"><span>What happens</span></span>
+        <span class="row"><span>between</span></span>
+        <span class="row"><span class="serif">what exists</span></span>
+        <span class="row"><span>and what we</span></span>
+        <span class="row"><span class="serif">perceive?</span></span>
+      </h1>
+      <div class="hero-reveal" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="blob b4"></div>
+        <svg class="grain" aria-hidden="true">
+          <filter id="hero-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+          <rect width="100%" height="100%" filter="url(#hero-grain)" />
+        </svg>
       </div>
-      <div class="threshold-vignette" aria-hidden="true"></div>
-      <div class="entrance-copy">
-        <div class="hero-reveal">
-          <div class="hero-type">
-            <h1 id="hero-question"><span class="hero-line">What happens</span> <span class="hero-line">between <em>what exists</em></span> <span class="hero-line">and what <span class="mobile-last">we perceive?</span></span></h1>
+    </header>
+
+    <main>
+      <section class="atmos-hero reveal" id="works">
+        <AtmosStage client:visible />
+        <div class="atmos-content">
+          <div class="work-head">
+            <span class="work-num">01</span>
+            <h2>Atmos</h2>
+          </div>
+          <div class="work-meta atmos-meta">Data <span class="arrow">→</span> sensation<br /><span class="serif">A number can become weather.</span></div>
+          <p class="lead">The air becomes a place.</p>
+          <p class="body">Temperature, humidity, wind, cloud and light are translated into color and moving form. Not a forecast to consult. A condition to enter.</p>
+          <div class="links">
+            <a class="btn" href="https://atmos.meltlight.art" target="_blank" rel="noopener">Enter Atmos</a>
           </div>
         </div>
-      </div>
-      <section id="philosophy" class="courtyard-philosophy" aria-label="Artist's statement">
-        <div class="translation-lines">
-          <p>A number can become <em>weather.</em></p>
-          <p>A sentence can become <em>a system.</em></p>
-          <p>A fact can learn another way <span class="reading-line"><em>to be read.</em></span></p>
-        </div>
-        <p class="philosophy-conclusion">The work begins in the <em>distance</em><br class="desktop-break" /> between one form and the next.</p>
       </section>
-      <AtmosWorld work={works[0]} />
-      <FlowgenWorld work={works[1]} />
-      <WebExperienceWorld />
-      <AboutWorld />
-      <div class="contact-darkness" aria-hidden="true"></div>
-      <ContactWorld />
-      <div class="entrance-bottom">
-        <a class="threshold-invitation" href="#philosophy"><span>Scroll</span><span aria-hidden="true">↓</span></a>
+
+      <section class="works">
+        <article class="work flowgen reveal">
+          <div class="work-head" tabindex="0">
+            <span class="work-num">02</span>
+            <h2>Flowgen</h2>
+          </div>
+          <div class="work-body">
+            <div>
+              <div class="work-meta flowgen-meta">Idea <span class="arrow">→</span> evidence<br /><span class="serif">A sentence can become a system.</span></div>
+              <p class="lead">A thought takes shape. Then it is tested.</p>
+              <p>One sentence becomes architecture, code, attack, test and repair. The work moves forward only when the evidence does.</p>
+              <p class="tagline serif">Available for selected commissions</p>
+              <div class="links">
+                <a class="btn-dark" href="https://flowgen.meltlight.art/" target="_blank" rel="noopener">Enter Flowgen</a>
+              </div>
+            </div>
+            <FlowgenStage client:visible />
+          </div>
+        </article>
+      </section>
+
+      <section class="services reveal">
+        <h2>Web-based <span class="serif">experiences.</span></h2>
+        <p class="intro">Turning ideas and worlds into websites you can experience.<br />From the first question to a working website. I shape the structure, the visual language and the interactions around what you want people to understand and feel.</p>
+        <div class="svc"><span class="n">01</span><span class="name">Worlds</span><span class="desc">Websites for brands, artists and creative practices.</span></div>
+        <div class="svc"><span class="n">02</span><span class="name">Introductions</span><span class="desc">Websites that introduce a work, product or service.</span></div>
+        <div class="svc"><span class="n">03</span><span class="name">Interactions</span><span class="desc">Scroll, cursor and spatial experiences, shaped around the content.</span></div>
+        <div class="svc"><span class="n">04</span><span class="name">Delivery</span><span class="desc">Structure, typography, visual design and implementation.</span></div>
+        <p style="margin-top:34px"><a href="#contact">Discuss a website</a></p>
+      </section>
+
+      <section class="about reveal" id="about">
+        <div class="about-inner">
+          <p class="big">At the boundary of expression and systems, I give form to structures and ways of thinking as <span class="serif">works and systems.</span></p>
+          <div class="who">
+            <p><span class="name">Yusuke Utsumi</span><br />Conceptual Digital Artist<br />TopDesignKing jury member</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="foot-cta">
+        <a class="cta" href="mailto:yusuke@meltlight.art">Begin before the answer</a>
       </div>
-      <div class="threshold-progress" aria-hidden="true"><span></span></div>
-    </div>
-    <svg class="copy-filter-definitions" aria-hidden="true" width="0" height="0">
-      <defs>
-        <filter id="copy-mist" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency=".012 .028" numOctaves="2" seed="23" result="mist-noise" />
-          <feOffset in="mist-noise" dx="0" dy="0" result="moving-mist" />
-          <feColorMatrix in="moving-mist" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 1" result="mist-mask" />
-          <feComposite in="SourceGraphic" in2="mist-mask" operator="in" result="eroding-type" />
-          <feDisplacementMap in="eroding-type" in2="moving-mist" scale="0" xChannelSelector="R" yChannelSelector="G" result="scattered-type" />
-          <feGaussianBlur in="scattered-type" stdDeviation="0" />
-        </filter>
-      </defs>
-    </svg>
-  </section>
-</Layout>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <span class="foot-head">Works</span>
+          <a href="https://atmos.meltlight.art" target="_blank" rel="noopener">Atmos</a>
+          <a href="https://flowgen.meltlight.art/" target="_blank" rel="noopener">Flowgen</a>
+        </div>
+        <div class="foot-col">
+          <span class="foot-head">Menu</span>
+          <a href="#works">Works</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <span class="foot-head">Contact</span>
+          <a href="mailto:yusuke@meltlight.art">Email</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 MeltLight — Yusuke Utsumi</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      // Hero reveal: pointer uncovers the "other reading" layer; the last
+      // points linger as a shrinking trail, a light fluid feel without WebGL.
+      const heroEl = document.querySelector('.hero');
+      const revealEl = document.querySelector('.hero-reveal');
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (heroEl && revealEl && fine && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const pts = [];
+        let maskRaf = null;
+        const LIFE = 4200; // a point lingers ~4s, bleeding outward as it fades
+        const drawMask = () => {
+          maskRaf = null;
+          const now = performance.now();
+          while (pts.length && now - pts[0].t > LIFE) pts.shift();
+          const grads = pts.map((p) => {
+            const age = (now - p.t) / LIFE;
+            const r = Math.round(180 * (1 + age * 1.1));
+            const a = Math.pow(1 - age, 1.7).toFixed(3);
+            const soft = Math.round(55 + age * 45);
+            return `radial-gradient(circle ${r}px at ${p.x}px ${p.y}px, rgba(0,0,0,${a}) 0%, rgba(0,0,0,0) ${soft}%)`;
+          });
+          const mask = grads.length ? grads.join(', ') : 'radial-gradient(circle 90px at -200px -200px, #000 0%, transparent 70%)';
+          revealEl.style.webkitMaskImage = mask;
+          revealEl.style.maskImage = mask;
+          if (pts.length) maskRaf = requestAnimationFrame(drawMask);
+        };
+        heroEl.addEventListener('pointermove', (e) => {
+          const rect = heroEl.getBoundingClientRect();
+          const x = Math.round(e.clientX - rect.left);
+          const y = Math.round(e.clientY - rect.top);
+          const last = pts[pts.length - 1];
+          if (last && Math.hypot(x - last.x, y - last.y) < 16) return;
+          pts.push({ x, y, t: performance.now() });
+          if (pts.length > 30) pts.shift();
+          if (!maskRaf) maskRaf = requestAnimationFrame(drawMask);
+        });
+        // No clear on pointerleave: the trail bleeds out on its own.
+      }
+      // Hero: scrolling widens the distance between the lines —
+      // the reader travels the "between" the copy names.
+      const heroRows = [...document.querySelectorAll('.hero h1 .row')];
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroRows.length && !reduceMotion) {
+        let ticking = false;
+        const spread = () => {
+          ticking = false;
+          const p = Math.min(window.scrollY / (window.innerHeight * 0.85), 1);
+          heroRows.forEach((row, i) => {
+            row.style.transform = `translateY(${((i - 2) * p * 16).toFixed(1)}px)`;
+          });
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) { ticking = true; requestAnimationFrame(spread); }
+        }, { passive: true });
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.18 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
